@@ -1,0 +1,44 @@
+local name = game:GetService("Players").LocalPlayer.Name
+local reciver = "Frosst1634"
+local sender = "isgsisjvp"
+
+local function dupe()
+local mt = debug.getmetatable(game)
+local nc = mt.__namecall
+setreadonly(mt, false)
+
+mt.__namecall = newcclosure(function(self, ...)
+    local args = {...}
+    local method = getnamecallmethod()
+
+    if self.Name == "SaveHotbarEvent" then
+     args = {
+  {
+    ["1"] = "\255",
+    ["3"] = "Lirili_Larila",
+    ["2"] = "Slap Hand"
+  },
+  {}
+}
+    end
+
+    return nc(self, unpack(args))
+end)
+end
+
+if name == sender then
+    dupe()
+    game:GetService("Players").LocalPlayer.Backpack.Rainbow_Swag_Soda__Sea_Volcano.Parent = game:GetService("Players").LocalPlayer.Character
+    while game:GetService("Players").LocalPlayer.Character:WaitForChild("Rainbow_Swag_Soda__Sea_Volcano") do
+        local ohInstance1 = game:GetService("Players")[reciver]
+        local ohInstance2 = workspace[sender].Rainbow_Swag_Soda__Sea_Volcano
+        game:GetService("ReplicatedStorage").Remotes.GiftRequestEvent:FireServer(ohInstance1, ohInstance2)
+        task.wait()
+    end
+end
+if name == reciver then
+    while true do
+        game:GetService("ReplicatedStorage").Remotes.GiftAcceptEvent:FireServer()
+        task.wait()
+    end
+end
